@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="lenis lenis-smooth">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tokai Sushi Bar 寿司 - Alta Gastronomia</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS Runtime -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        black: '#030303',
+                        gold: '#c9a962',
+                        white: '#ffffff',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        jp: ['"Noto Serif JP"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --ease-premium: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            background-color: #030303;
+            color: #f5f5f5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Smooth Scroll */
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        /* Background Concentric Circles (Reference Detail) */
+        .circle-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            top: 50%;
+            transform: translateY(-50%);
+            left: -10vw;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glare/Glow Backgrounds */
+        .ambient-glow {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(201, 169, 98, 0.05) 0%, transparent 60%);
+            top: 20%;
+            right: 10%;
+            filter: blur(60px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Fundo Atmosférico Kanji */
+        .kanji-bg {
+            position: absolute;
+            font-family: 'Noto Serif JP', serif;
+            color: rgba(255, 255, 255, 0.02);
+            font-size: 40vw;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+
+        /* Tipografia Elegante */
+        .text-transparent-stroke {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+            font-style: italic;
+            transition: all 0.8s var(--ease-premium);
+        }
+
+        .hero-title:hover .text-transparent-stroke {
+            -webkit-text-stroke: 1px rgba(201, 169, 98, 0.9);
+            text-shadow: 0 0 30px rgba(201, 169, 98, 0.3);
+            color: rgba(201, 169, 98, 0.05);
+        }
+
+        /* Pill Navigation */
+        .pill-nav {
+            background: rgba(10, 10, 10, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .pill-nav a {
+            position: relative;
+        }
+
+        .pill-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background: #fff;
+            transition: width 0.3s ease;
+        }
+
+        .pill-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- BOTOES REFINADOS (MINIMAL LUXURY) --- */
+        .btn-primary {
+            background: #c9a962;
+            color: #000;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 15px rgba(201, 169, 98, 0.15);
+        }
+
+        .btn-primary:hover {
+            background: #d4b87a;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(201, 169, 98, 0.3);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-icon {
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        button:hover .btn-icon {
+            transform: scale(1.1);
+        }
+
+        /* Container do Prato em Glass/Card Moderno */
+        .image-card-container {
+            position: relative;
+            padding: 8px;
+            border-radius: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            transform-style: preserve-3d;
+        }
+
+        .image-card-inner {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: 1.6rem;
+            overflow: hidden;
+            background: #0a0a0a;
+        }
+
+        .image-card-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s var(--ease-premium);
+            will-change: transform;
+        }
+
+        .image-card-container:hover .image-card-inner img {
+            transform: scale(1.08);
+        }
+
+        /* Overline line animation */
+        .line-grow {
+            transform-origin: left;
+            animation: lineGrow 1.5s var(--ease-premium) forwards;
+        }
+
+        @keyframes lineGrow {
+            0% {
+                transform: scaleX(0);
+            }
+
+            100% {
+                transform: scaleX(1);
+            }
+        }
+
+        /* Entry Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+        }
+
+        .reveal-fade {
+            opacity: 0;
+            filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Elementos de Background -->
+    <div class="circle-ring" style="width: 1000px; height: 1000px;"></div>
+    <div class="circle-ring" style="width: 750px; height: 750px;"></div>
+    <div class="circle-ring" style="width: 500px; height: 500px;"></div>
+
+    <div class="ambient-glow" id="glow-bg"></div>
+    <div class="kanji-bg font-light text-white/[0.03]" id="bg-kanji">美味</div>
+
+    <nav class="fixed top-8 left-1/2 -translate-x-1/2 z-50 pill-nav px-8 py-3 rounded-full flex items-center gap-6 md:gap-8 reveal-up"
+        id="main-nav">
+        <a href="#inicio"
+            class="text-[12px] md:text-[14px] uppercase tracking-[0.2em] text-white/50 hover:text-white pb-1 font-mono transition-colors">Início</a>
+        <a href="#experiencia"
+            class="text-[12px] md:text-[14px] uppercase tracking-[0.2em] text-white/50 hover:text-white pb-1 font-mono transition-colors hidden md:block">Herança</a>
+        <a href="#cardapio"
+            class="text-[12px] md:text-[14px] uppercase tracking-[0.2em] text-white/50 hover:text-white pb-1 font-mono transition-colors">Menu</a>
+        <a href="#ambiente"
+            class="text-[12px] md:text-[14px] uppercase tracking-[0.2em] text-white/50 hover:text-white pb-1 font-mono transition-colors hidden md:block">Ambiente</a>
+        <a href="#reservas"
+            class="text-[12px] md:text-[14px] uppercase tracking-[0.2em] text-gold/80 hover:text-gold pb-1 font-mono transition-colors">Reservas</a>
+    </nav>
+
+    <!-- Logo Cantinho Refinada -->
+    <div class="fixed top-10 left-10 z-50 reveal-fade">
+        <a href="#" class="group flex items-center gap-4">
+            <div class="flex flex-col">
+                <span
+                    class="font-serif text-3xl font-medium tracking-[0.1em] text-white group-hover:text-white/80 transition-colors uppercase">Tokai</span>
+                <div class="flex items-center gap-3">
+                    <span class="w-[16px] h-[1px] bg-gold block"></span>
+                    <span
+                        class="font-sans text-[13px] tracking-[0.3em] uppercase text-white/60 block mt-1 text-gold font-medium">Sushi
+                        Bar</span>
+                </div>
+            </div>
+            <span class="font-jp text-3xl text-white/10 group-hover:text-gold/40 transition-colors">寿司</span>
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <main id="inicio"
+        class="relative z-10 w-full min-h-screen flex items-center px-6 lg:px-20 max-w-[1400px] mx-auto pt-20">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 w-full items-center">
+
+            <!-- Coluna Esquerda: Textos -->
+            <div class="flex flex-col z-20">
+                <!-- Overline -->
+                <div class="flex items-center gap-6 mb-8 reveal-left" style="transition-delay: 0.1s;">
+                    <div class="h-[1px] w-16 bg-white/40 line-grow"></div>
+                    <span class="text-[17px] uppercase tracking-[0.3em] font-mono text-white/70 font-medium">Alta
+                        Gastronomia
+                        Japonesa</span>
+                </div>
+
+                <!-- Headline Aumentada -->
+                <h1
+                    class="hero-title font-serif text-7xl md:text-[6rem] lg:text-[8rem] xl:text-[9.5rem] leading-[0.85] tracking-tighter text-white mb-8">
+                    <div class="reveal-up font-light" style="transition-delay: 0.2s;">O sabor</div>
+                    <div class="reveal-up text-transparent-stroke pr-4" style="transition-delay: 0.3s;">inequivocável
+                    </div>
+                </h1>
+
+                <!-- Parágrafo Minimalista e Aumentado Sutilmente -->
+                <p class="font-sans text-lg md:text-xl text-white/60 leading-relaxed font-light max-w-xl mb-12 reveal-fade"
+                    style="transition-delay: 0.4s;">
+                    A união entre a elegância da pureza, texturas orgânicas e contrastes profundos. Mergulhe na
+                    autêntica arte do Omakase.
+                </p>
+
+                <!-- Botões estilo Pill com Icones (Minimal Luxury) -->
+                <div class="flex items-center gap-6 reveal-up" style="transition-delay: 0.5s;">
+                    <button
+                        class="btn-primary px-10 py-4 rounded-full flex items-center justify-center gap-3 text-[14px] uppercase tracking-[0.15em] whitespace-nowrap">
+                        <iconify-icon icon="solar:layers-minimalistic-bold" width="22" class="btn-icon"></iconify-icon>
+                        Ver Cardápio
+                    </button>
+                    <button
+                        class="btn-outline px-10 py-4 rounded-full flex items-center justify-center gap-3 text-[14px] uppercase tracking-[0.15em] whitespace-nowrap">
+                        <iconify-icon icon="solar:calendar-mark-bold" width="22" class="btn-icon"></iconify-icon>
+                        Tokens de Reserva
+                    </button>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Imagem em Glass Card Moderno -->
+            <div class="w-full relative z-20 mt-10 lg:mt-0 flex justify-end reveal-right"
+                style="transition-delay: 0.6s;">
+                <div class="image-card-container group" id="hero-card">
+                    <div class="image-card-inner">
+                        <!-- Imagem do prato. Fallback para unsplash caso o SVG não fique bom nas dimensões/fundo -->
+                        <img src="assets/raw_files/dish1.jpg"
+                            onerror="this.src='https://images.unsplash.com/photo-1579871494447-9811cf80d6?q=80&w=1000&auto=format&fit=crop'"
+                            alt="Combinado Tokai Premium" id="card-img" />
+                        <!-- Overlay em degradation suave -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"></div>
+
+                        <!-- Conteúdo dentro do Card -->
+                        <div class="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+                            <div>
+                                <span
+                                    class="font-mono text-[14px] uppercase tracking-[0.3em] text-white/70 mb-3 block">Destaque
+                                    do Chef</span>
+                                <h3 class="font-serif text-3xl text-white font-light tracking-wide">Tokai Premium Box
+                                </h3>
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-md transition-all duration-500 group-hover:bg-white group-hover:text-black">
+                                <iconify-icon icon="solar:arrow-right-up-linear" width="20"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Seção de Experiência / Tradição -->
+    <section id="experiencia"
+        class="relative z-30 min-h-screen w-full bg-[#030303] flex items-center pt-32 pb-20 px-6 lg:px-20 overflow-hidden mt-10"
+        style="border-top: 1px solid rgba(255,255,255,0.05);">
+
+        <!-- Background Elements Específicos -->
+        <div class="absolute right-[-10vw] top-[20%] w-[40vw] h-[40vw] rounded-full blur-[120px] pointer-events-none"
+            style="background: radial-gradient(circle, rgba(201, 169, 98, 0.08) 0%, transparent 70%);"></div>
+        <div class="absolute left-[-5%] lg:left-[-10%] bottom-[10%] font-jp text-[25vw] text-white/[0.02] pointer-events-none select-none tracking-widest whitespace-nowrap parallax-kanji-2"
+            style="writing-mode: vertical-rl; text-orientation: upright;">伝統と匠</div>
+
+        <div
+            class="max-w-[1400px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-center relative z-10">
+
+            <!-- Imagem do Mestre (Esquerda) -->
+            <div class="lg:col-span-6 relative flex justify-center lg:justify-start reveal-tradition-left">
+                <!-- Decorative Frame Lines -->
+                <div class="absolute -left-4 -top-4 w-32 h-32 border-l-2 border-t-2 border-gold/30 z-0 hidden lg:block">
+                </div>
+
+                <!-- Main Image Wrapper with Image Mask -->
+                <div
+                    class="relative w-full max-w-[500px] aspect-[4/5] rounded-tl-[4rem] rounded-br-[4rem] overflow-hidden group img-mask-reveal shadow-2xl">
+                    <!-- The mask element -->
+                    <div class="mask-overlay absolute inset-0 bg-[#030303] z-20"></div>
+                    <!-- Tint -->
+                    <div
+                        class="absolute inset-0 bg-black/30 z-10 transition-colors duration-1000 group-hover:bg-transparent">
+                    </div>
+                    <img src="assets/raw_files/sushiman.jpg"
+                        onerror="this.src='https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1000&auto=format&fit=crop'"
+                        alt="Mestre Sushiman" class="w-full h-full object-cover scale-125 img-parallax" />
+                </div>
+
+                <!-- Floating Glass Card (Quote) -->
+                <div
+                    class="absolute -bottom-10 right-0 lg:-right-10 w-[85%] max-w-[340px] bg-[#0a0a0a]/80 backdrop-blur-xl border border-white/10 p-8 rounded-2xl shadow-2xl reveal-tradition-up z-30 group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-2xl pointer-events-none">
+                    </div>
+                    <iconify-icon icon="solar:quote-right-bold" width="32"
+                        class="text-gold/40 mb-5 group-hover:text-gold transition-colors duration-500"></iconify-icon>
+                    <p class="font-serif text-[20px] lg:text-[22px] italic text-white/90 leading-relaxed mb-6">
+                        "O sushi não precisa de adornos. Ele exige apenas a absoluta verdade de quem o prepara."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-[1px] bg-gold/60 group-hover:w-20 transition-all duration-700"></div>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">Mestre
+                            Fundador</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Textos e História (Direita) -->
+            <div class="lg:col-span-6 flex flex-col pt-16 lg:pt-0 z-20">
+
+                <!-- Section Label -->
+                <div class="flex items-center gap-5 mb-8 stagger-tradition">
+                    <span class="font-mono text-xs text-gold font-bold">01</span>
+                    <div class="h-[1px] w-12 bg-white/30"></div>
+                    <span class="font-mono text-[14px] uppercase tracking-[0.3em] text-white/70">A Herança do
+                        Mestre</span>
+                </div>
+
+                <!-- Main Title -->
+                <h2
+                    class="font-serif text-5xl md:text-6xl lg:text-[4.5rem] leading-[1.05] tracking-tight text-white mb-10 stagger-tradition">
+                    Tradição forjada na <span class="italic text-transparent-stroke">paciência</span> e no <span
+                        class="text-gold font-light">corte sagrado</span>
+                </h2>
+
+                <!-- Content -->
+                <div class="space-y-6 mb-12">
+                    <p class="font-sans text-lg lg:text-xl text-white/60 leading-relaxed font-light stagger-tradition">
+                        No Tokai Sushi Bar, não servimos apenas peixe. Apresentamos uma filosofia inteira que transcende
+                        gerações. Comandada pelo zelo implacável do nosso mestre, cada peça servida é um tributo vivo às
+                        técnicas milenares do estilo Edomae.
+                    </p>
+                    <p class="font-sans text-lg lg:text-xl text-white/60 leading-relaxed font-light stagger-tradition">
+                        Buscamos o ponto exato onde a textura orgânica do ingrediente se encontra harmoniosamente com o
+                        tempero ancestral. É no detalhe minúsculo, no silêncio minucioso do preparo, que separamos uma
+                        refeição de uma experiência visceral.
+                    </p>
+                </div>
+
+                <!-- Signature & Stamp (Japanese Touch) -->
+                <div class="flex flex-wrap items-center gap-8 mt-4 stagger-tradition mix-blend-screen">
+                    <!-- Custom Hanko Seal for aesthetic -->
+                    <div
+                        class="w-16 h-16 border-2 border-[#b92c2c] bg-[#b92c2c]/10 rounded-sm flex items-center justify-center relative overflow-hidden transform -rotate-3 opacity-90">
+                        <span class="font-jp text-3xl text-[#b92c2c] leading-none select-none"
+                            style="transform: scaleX(1.1) scaleY(0.9);">匠</span>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <span class="font-jp text-3xl font-light text-white mb-2 tracking-widest">江戸前寿司</span>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.3em] text-white/50">Edomae
+                            Heritage</span>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Seção de Menu / Especialidades -->
+    <section id="cardapio" class="relative z-30 bg-[#030303] overflow-hidden">
+
+        <!-- Dobra de Horizontal Scroll (Pratos Especiais) -->
+        <div id="horizontal-sec" class="h-screen w-full relative flex items-center border-t border-b border-white/5">
+            <!-- Background Kanji -->
+            <div
+                class="absolute top-[20%] left-0 opacity-[0.02] text-[20vw] font-jp font-light whitespace-nowrap z-0 pointer-events-none text-white select-none">
+                特別メニュー</div>
+
+            <!-- Vignette lateral para suavizar bordas da tela -->
+            <div
+                class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black via-black/80 to-transparent z-20 pointer-events-none hidden md:block">
+            </div>
+            <div
+                class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-black via-black/80 to-transparent z-20 pointer-events-none hidden md:block">
+            </div>
+
+            <div id="horizontal-container" class="flex flex-row w-[400vw] h-full items-center relative z-10">
+
+                <!-- Panel 1 -->
+                <div
+                    class="w-screen h-[75vh] flex flex-col md:flex-row items-center justify-center px-6 md:px-20 lg:px-32 gap-10 md:gap-16 horizontal-panel flex-shrink-0">
+                    <div class="w-full md:w-[45%] h-full flex items-center justify-end group pr-0 lg:pr-10">
+                        <div
+                            class="w-full max-w-[420px] aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 relative">
+                            <div
+                                class="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.8)] z-10 pointer-events-none transition-opacity duration-1000 group-hover:opacity-50">
+                            </div>
+                            <img src="assets/raw_files/prato1.jpg" alt="Especialidade 1"
+                                class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-[55%] flex flex-col justify-center">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-[1px] bg-gold"></div>
+                            <span class="font-mono text-gold text-xs tracking-[0.4em] uppercase">Omakase I</span>
+                        </div>
+                        <h3 class="font-serif text-4xl lg:text-[4.5rem] text-white leading-[1.05] tracking-tight mb-6">
+                            Toro Tartare <br><span class="italic font-light text-white/50">com Caviar</span></h3>
+                        <p class="font-sans text-lg text-white/60 font-light leading-relaxed max-w-xl mb-8">
+                            Nossa interpretação moderna de um clássico. Tartare de atum bluefin (toro) extremamente
+                            marmorizado, servido sobre crocante de arroz com caviar Ossetra e folhas de ouro 24k.
+                        </p>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Bluefin
+                                Toro</span>
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Caviar
+                                Ossetra</span>
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Ouro
+                                24k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2 -->
+                <div
+                    class="w-screen h-[75vh] flex flex-col md:flex-row items-center justify-center px-6 md:px-20 lg:px-32 gap-10 md:gap-16 horizontal-panel flex-shrink-0">
+                    <div
+                        class="w-full md:w-[55%] flex flex-col justify-center items-start md:items-end text-left md:text-right order-2 md:order-1">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="font-mono text-gold text-xs tracking-[0.4em] uppercase hidden md:block">Omakase
+                                II</span>
+                            <div class="w-12 h-[1px] bg-gold hidden md:block"></div>
+
+                            <div class="w-12 h-[1px] bg-gold md:hidden"></div>
+                            <span class="font-mono text-gold text-xs tracking-[0.4em] uppercase md:hidden">Omakase
+                                II</span>
+                        </div>
+                        <h3 class="font-serif text-4xl lg:text-[4.5rem] text-white leading-[1.05] tracking-tight mb-6">
+                            Wagyu <span class="italic font-light text-white/50">Aburi</span></h3>
+                        <p class="font-sans text-lg text-white/60 font-light leading-relaxed max-w-xl mb-8">
+                            Suprema fatia de carne Wagyu A5 selada na brasa ubame (Binchotan), que derrete na boca.
+                            Guarnecido com flor de sal trufada e um toque de raiz forte fresca.
+                        </p>
+                        <div class="flex items-center md:justify-end gap-3 flex-wrap w-full">
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Wagyu
+                                A5</span>
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Trufa</span>
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Binchotan</span>
+                        </div>
+                    </div>
+                    <div
+                        class="w-full md:w-[45%] h-full flex items-center justify-start group order-1 md:order-2 pl-0 lg:pl-10">
+                        <div
+                            class="w-full max-w-[420px] aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 relative">
+                            <div
+                                class="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.8)] z-10 pointer-events-none transition-opacity duration-1000 group-hover:opacity-50">
+                            </div>
+                            <img src="assets/raw_files/prato2.jpg" alt="Especialidade 2"
+                                class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3 -->
+                <div
+                    class="w-screen h-[75vh] flex flex-col md:flex-row items-center justify-center px-6 md:px-20 lg:px-32 gap-10 md:gap-16 horizontal-panel flex-shrink-0">
+                    <div class="w-full md:w-[45%] h-full flex items-center justify-end group pr-0 lg:pr-10">
+                        <div
+                            class="w-full max-w-[420px] aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 relative">
+                            <div
+                                class="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.8)] z-10 pointer-events-none transition-opacity duration-1000 group-hover:opacity-50">
+                            </div>
+                            <img src="assets/raw_files/prato3.jpg" alt="Especialidade 3"
+                                class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-[55%] flex flex-col justify-center">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-[1px] bg-gold"></div>
+                            <span class="font-mono text-gold text-xs tracking-[0.4em] uppercase">Omakase III</span>
+                        </div>
+                        <h3 class="font-serif text-4xl lg:text-[4.5rem] text-white leading-[1.05] tracking-tight mb-6">
+                            Sinfonia <br><span class="italic font-light text-white/50">do Mar</span></h3>
+                        <p class="font-sans text-lg text-white/60 font-light leading-relaxed max-w-xl mb-8">
+                            Seleção de vieiras Hokkaido frescas, polvo confitado em baixa temperatura e camarão doce
+                            Botanebi. Uma explosão marinha com reduções cítricas de ponzu.
+                        </p>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Vieira
+                                Hokkaido</span>
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Botanebi</span>
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Ponzu
+                                Cítrico</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 4 -->
+                <div
+                    class="w-screen h-[75vh] flex flex-col md:flex-row items-center justify-center px-6 md:px-20 lg:px-32 gap-10 md:gap-16 horizontal-panel flex-shrink-0">
+                    <div
+                        class="w-full md:w-[55%] flex flex-col justify-center items-start md:items-end text-left md:text-right order-2 md:order-1">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span
+                                class="font-mono text-gold text-xs tracking-[0.4em] uppercase hidden md:block">Finale</span>
+                            <div class="w-12 h-[1px] bg-gold hidden md:block"></div>
+
+                            <div class="w-12 h-[1px] bg-gold md:hidden"></div>
+                            <span class="font-mono text-gold text-xs tracking-[0.4em] uppercase md:hidden">Finale</span>
+                        </div>
+                        <h3 class="font-serif text-4xl lg:text-[4.5rem] text-white leading-[1.05] tracking-tight mb-6">
+                            Enguia <span class="italic font-light text-white/50">Kabayaki</span></h3>
+                        <p class="font-sans text-lg text-white/60 font-light leading-relaxed max-w-xl mb-8">
+                            A tradicional Unagi perfeitamente grelhada sobre carvão ativado, coberto com molho tare
+                            brilhante apurado por mais de uma década. Doce, defumado e incrivelmente macio.
+                        </p>
+                        <div class="flex items-center md:justify-end gap-3 flex-wrap w-full">
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Unagi</span>
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Tare
+                                Envelhecido</span>
+                            <span
+                                class="px-4 py-2 bg-transparent border border-white/20 rounded-full text-[10px] uppercase text-white font-mono tracking-[0.2em] backdrop-blur-sm">Binchotan</span>
+                        </div>
+                    </div>
+                    <div
+                        class="w-full md:w-[45%] h-full flex items-center justify-start group order-1 md:order-2 pl-0 lg:pl-10">
+                        <div
+                            class="w-full max-w-[420px] aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 relative">
+                            <div
+                                class="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.8)] z-10 pointer-events-none transition-opacity duration-1000 group-hover:opacity-50">
+                            </div>
+                            <img src="assets/raw_files/prato4.jpg" alt="Especialidade 4"
+                                class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Menu Fixo / A La Carte Style -->
+        <div class="w-full max-w-[1200px] mx-auto py-32 px-6 lg:px-8 relative z-20">
+            <!-- Header Classico Menu -->
+            <div class="flex flex-col items-center justify-center text-center mb-20 reveal-up">
+                <span class="font-mono text-[11px] text-white/50 uppercase tracking-[0.4em] mb-4">Essência Pura</span>
+                <h2 class="font-serif text-5xl md:text-6xl text-white font-light mb-6">À La Carte</h2>
+                <div class="w-16 h-[1px] bg-gold mb-8"></div>
+                <p class="max-w-md mx-auto font-sans text-white/60 font-light">Uma seleção criteriosa dos melhores
+                    cortes, honrando o mar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-12 menu-grid relative">
+
+                <!-- Coluna 1 -->
+                <div class="space-y-10">
+                    <div class="border-b border-white/10 pb-6 menu-item group cursor-pointer">
+                        <div class="flex justify-between items-end mb-3">
+                            <h4 class="font-serif text-2xl text-white/90 group-hover:text-gold transition-colors">
+                                Sashimi Moriawase</h4>
+                            <span
+                                class="font-mono text-white/60 text-lg tracking-widest group-hover:text-white transition-colors">R$
+                                180</span>
+                        </div>
+                        <p
+                            class="font-sans text-sm text-white/40 font-light w-11/12 leading-relaxed group-hover:text-white/60 transition-colors">
+                            Seleção de 5 fatias nobres (Toro, Chu-toro, Akami, Hamachi, Sake) escolhidas pelo chef
+                            diariamente.</p>
+                    </div>
+
+                    <div class="border-b border-white/10 pb-6 menu-item group cursor-pointer">
+                        <div class="flex justify-between items-end mb-3">
+                            <h4 class="font-serif text-2xl text-white/90 group-hover:text-gold transition-colors">Nigiri
+                                Tokujo</h4>
+                            <span
+                                class="font-mono text-white/60 text-lg tracking-widest group-hover:text-white transition-colors">R$
+                                220</span>
+                        </div>
+                        <p
+                            class="font-sans text-sm text-white/40 font-light w-11/12 leading-relaxed group-hover:text-white/60 transition-colors">
+                            10 peças premium de Nigiri, servidas uma a uma, finalizadas na frente do cliente com dashi e
+                            flor de sal.</p>
+                    </div>
+
+                    <div class="border-b border-white/10 pb-6 menu-item group cursor-pointer">
+                        <div class="flex justify-between items-end mb-3">
+                            <h4 class="font-serif text-2xl text-white/90 group-hover:text-gold transition-colors">Hotate
+                                Trufado</h4>
+                            <span
+                                class="font-mono text-white/60 text-lg tracking-widest group-hover:text-white transition-colors">R$
+                                110</span>
+                        </div>
+                        <p
+                            class="font-sans text-sm text-white/40 font-light w-11/12 leading-relaxed group-hover:text-white/60 transition-colors">
+                            Vieiras gordas da costa japonesa seladas levemente na manteiga e finalizadas com azeite de
+                            trufa branca.</p>
+                    </div>
+                </div>
+
+                <!-- Coluna 2 -->
+                <div class="space-y-10">
+                    <div class="border-b border-white/10 pb-6 menu-item group cursor-pointer">
+                        <div class="flex justify-between items-end mb-3">
+                            <h4 class="font-serif text-2xl text-white/90 group-hover:text-gold transition-colors">Unadon
+                                Classic</h4>
+                            <span
+                                class="font-mono text-white/60 text-lg tracking-widest group-hover:text-white transition-colors">R$
+                                150</span>
+                        </div>
+                        <p
+                            class="font-sans text-sm text-white/40 font-light w-11/12 leading-relaxed group-hover:text-white/60 transition-colors">
+                            Enguia de água doce grelhada na brasa, servida sobre arroz japonês macio e banhada
+                            lentamente no tare.</p>
+                    </div>
+
+                    <div class="border-b border-white/10 pb-6 menu-item group cursor-pointer">
+                        <div class="flex justify-between items-end mb-3">
+                            <h4 class="font-serif text-2xl text-white/90 group-hover:text-gold transition-colors">Wagyu
+                                Tataki</h4>
+                            <span
+                                class="font-mono text-white/60 text-lg tracking-widest group-hover:text-white transition-colors">R$
+                                185</span>
+                        </div>
+                        <p
+                            class="font-sans text-sm text-white/40 font-light w-11/12 leading-relaxed group-hover:text-white/60 transition-colors">
+                            Finas fatias de kobe beef levemente selado no maçarico com ponzu artesanal da casa,
+                            cebolinha e nabo fresco.</p>
+                    </div>
+
+                    <div class="border-b border-white/10 pb-6 menu-item group cursor-pointer">
+                        <div class="flex justify-between items-end mb-3">
+                            <h4 class="font-serif text-2xl text-white/90 group-hover:text-gold transition-colors">Dragon
+                                Roll Imperial</h4>
+                            <span
+                                class="font-mono text-white/60 text-lg tracking-widest group-hover:text-white transition-colors">R$
+                                95</span>
+                        </div>
+                        <p
+                            class="font-sans text-sm text-white/40 font-light w-11/12 leading-relaxed group-hover:text-white/60 transition-colors">
+                            Tempurá crocante de camarão envolto em abacate fresco, unagi maçaricado, tarê e finalizado
+                            salmão roe.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="flex justify-center mt-20 reveal-up">
+                <button
+                    class="btn-outline px-10 py-5 rounded-full flex items-center justify-center gap-3 text-[14px] uppercase tracking-[0.15em] whitespace-nowrap group">
+                    Visualizar Menu Completo <iconify-icon icon="solar:round-arrow-right-bold" width="22"
+                        class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 4: O Ambiente (The Space) -->
+    <section id="ambiente"
+        class="relative z-30 bg-[#030303] py-24 md:py-40 px-6 lg:px-20 border-t border-white/5 overflow-hidden">
+
+        <!-- Background Elements -->
+        <div class="absolute left-[-10vw] top-[40%] w-[30vw] h-[30vw] rounded-full blur-[150px] pointer-events-none"
+            style="background: radial-gradient(circle, rgba(201, 169, 98, 0.05) 0%, transparent 70%);"></div>
+
+        <div class="max-w-[1400px] w-full mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24 relative z-10">
+
+            <!-- Esquerda: Textos + Sticky Panel -->
+            <div class="lg:w-5/12 static lg:sticky lg:top-40 h-fit flex flex-col z-20">
+
+                <div class="flex items-center gap-5 mb-8 reveal-up">
+                    <span class="font-mono text-xs text-gold font-bold">02</span>
+                    <div class="h-[1px] w-12 bg-white/30"></div>
+                    <span class="font-mono text-[14px] uppercase tracking-[0.3em] text-white/70">O Espaço</span>
+                </div>
+
+                <h2
+                    class="font-serif text-5xl md:text-6xl lg:text-[4.5rem] tracking-tight text-white leading-[1.05] mb-8 reveal-up">
+                    Um santuário de <br><span class="text-transparent-stroke italic font-light">pedra, madeira
+                    </span>e<br><span class="text-gold font-light">luz tênue.</span>
+                </h2>
+
+                <p class="font-sans text-lg lg:text-xl text-white/60 font-light leading-relaxed mb-10 reveal-up">
+                    Projetado para isolar o ruído da cidade, nosso ambiente absorve a estética Wabi-Sabi. Madeiras
+                    nobres esculpidas pelo tempo, pedras vulcânicas intocadas e uma iluminação indireta orquestrada para
+                    honrar o verdadeiro palco: o balcão.
+                </p>
+
+                <div class="reveal-up mt-2">
+                    <button
+                        class="btn-primary px-10 py-4 rounded-full flex items-center justify-center w-fit gap-3 text-[14px] uppercase tracking-[0.15em] whitespace-nowrap shadow-[0_4px_20px_rgba(201,169,98,0.2)]">
+                        Experiência Omakase
+                    </button>
+                </div>
+            </div>
+
+            <!-- Direita: Galeria Parallax com Máscaras e Detalhes Editoriais -->
+            <div class="lg:w-7/12 flex flex-col gap-24 lg:gap-32 w-full pt-10 lg:pt-0 relative">
+
+                <!-- Orbs de Luz Tênue (Floating Lights) -->
+                <div
+                    class="absolute right-[10%] top-[15%] w-64 h-64 bg-gold/10 rounded-full blur-[80px] pointer-events-none float-orb-1">
+                </div>
+                <div
+                    class="absolute left-[-10%] bottom-[25%] w-48 h-48 bg-white/5 rounded-full blur-[60px] pointer-events-none float-orb-2">
+                </div>
+
+                <!-- Imagem 1 (Larga, canto superior curvo) -->
+                <div class="relative w-full ml-auto lg:w-[90%] group/wrapper">
+                    <!-- Decorative Corner Frame (Top-Left) -->
+                    <div
+                        class="absolute -left-4 -top-4 lg:-left-6 lg:-top-6 w-20 h-20 lg:w-32 lg:h-32 border-l border-t border-gold/40 z-0 transition-all duration-700 group-hover/wrapper:-translate-x-2 group-hover/wrapper:-translate-y-2 pointer-events-none">
+                    </div>
+                    <!-- Decorative Corner Frame (Bottom-Right) -->
+                    <div
+                        class="absolute -right-4 -bottom-4 lg:-right-6 lg:-bottom-6 w-20 h-20 lg:w-32 lg:h-32 border-r border-b border-gold/40 z-0 transition-all duration-700 group-hover/wrapper:translate-x-2 group-hover/wrapper:translate-y-2 pointer-events-none">
+                    </div>
+
+                    <div
+                        class="w-full relative overflow-hidden rounded-tl-[6rem] rounded-br-[2rem] aspect-[4/3] shadow-[0_30px_60px_rgba(0,0,0,0.8)] border border-white/5 group amb-img-container">
+                        <!-- Overlay de Máscara (Reveal) -->
+                        <div class="amb-mask-overlay absolute inset-0 bg-[#030303] z-20"></div>
+                        <div
+                            class="absolute inset-0 bg-black/10 z-10 pointer-events-none group-hover:bg-transparent transition-colors duration-700">
+                        </div>
+                        <img src="assets/raw_files/place1.jpg" class="w-full h-full object-cover parallax-img scale-125"
+                            alt="Balcão Omakase">
+
+                        <!-- Decorative Japanese Outline Text -->
+                        <div class="absolute top-10 right-8 z-30 pointer-events-none">
+                            <span class="font-jp text-6xl text-white/10 mix-blend-overlay"
+                                style="writing-mode: vertical-rl;">静寂</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagem 2 (Vertical, alinhada à esquerda com margem negativa) -->
+                <div class="relative w-full mr-auto lg:w-[75%] lg:-ml-12 mb-10 group/wrapper">
+                    <!-- Decorative Corner Frame (Bottom-Left) -->
+                    <div
+                        class="absolute -left-4 -bottom-4 lg:-left-6 lg:-bottom-6 w-20 h-20 lg:w-32 lg:h-32 border-l border-b border-gold/40 z-0 transition-all duration-700 group-hover/wrapper:-translate-x-2 group-hover/wrapper:translate-y-2 pointer-events-none">
+                    </div>
+                    <!-- Decorative Corner Frame (Top-Right) -->
+                    <div
+                        class="absolute -right-4 -top-4 lg:-right-6 lg:-top-6 w-20 h-20 lg:w-32 lg:h-32 border-r border-t border-gold/40 z-0 transition-all duration-700 group-hover/wrapper:translate-x-2 group-hover/wrapper:-translate-y-2 pointer-events-none">
+                    </div>
+
+                    <div
+                        class="w-full relative overflow-hidden rounded-[2rem] rounded-bl-[6rem] aspect-[3/4] shadow-[0_30px_60px_rgba(0,0,0,0.8)] border border-white/5 group amb-img-container">
+                        <!-- Overlay de Máscara (Reveal) -->
+                        <div class="amb-mask-overlay absolute inset-0 bg-[#030303] z-20"></div>
+                        <div
+                            class="absolute inset-0 bg-black/10 z-10 pointer-events-none group-hover:bg-transparent transition-colors duration-700">
+                        </div>
+                        <img src="assets/raw_files/place2.jpg" class="w-full h-full object-cover parallax-img scale-125"
+                            alt="Detalhe Madeira Interior">
+
+                        <!-- Capa decorativa / Etiqueta -->
+                        <div
+                            class="absolute bottom-8 left-0 flex items-center gap-4 bg-black/40 backdrop-blur-md px-6 py-4 rounded-r-2xl border-y border-r border-white/10 z-30 transform -translate-x-full transition-transform duration-1000 group-hover:translate-x-0">
+                            <span class="w-2 h-2 bg-gold rounded-full animate-pulse"></span>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">Design
+                                Minimalista</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção 5: Reservas (Out of the box Booking Experience) -->
+    <section id="reservas"
+        class="relative z-30 bg-[#000000] py-32 md:py-48 px-6 lg:px-20 overflow-hidden flex items-center justify-center">
+        <!-- Floating Ambient Glows -->
+        <div class="absolute left-[20%] top-[10%] w-[40vw] h-[40vw] rounded-full blur-[200px] pointer-events-none"
+            style="background: radial-gradient(circle, rgba(201, 169, 98, 0.04) 0%, transparent 60%);"></div>
+        <div class="absolute right-[10%] bottom-[-10%] w-[35vw] h-[35vw] rounded-full blur-[150px] pointer-events-none"
+            style="background: radial-gradient(circle, rgba(255, 255, 255, 0.02) 0%, transparent 70%);"></div>
+
+        <!-- Enorme Kanji de Fundo -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
+            <span
+                class="font-jp text-[45vw] text-white/[0.015] select-none tracking-widest leading-none drop-shadow-2xl">予約</span>
+        </div>
+
+        <div class="max-w-[1250px] w-full mx-auto relative z-10">
+            <!-- Glassmorphism Booking Card -->
+            <div
+                class="booking-card w-full flex flex-col lg:flex-row rounded-[2.5rem] md:rounded-[4rem] overflow-hidden border border-white/5 shadow-[0_50px_100px_rgba(0,0,0,0.8)] bg-gradient-to-br from-white/[0.03] to-transparent backdrop-blur-2xl relative">
+
+                <!-- Decoração Topo Esquerda -->
+                <div
+                    class="absolute -left-2 -top-2 w-16 h-16 border-l-2 border-t-2 border-gold/30 z-0 pointer-events-none">
+                </div>
+
+                <!-- Coluna Esquerda: O Convite -->
+                <div
+                    class="w-full lg:w-5/12 p-12 md:p-20 flex flex-col justify-center relative bg-gradient-to-r from-black/80 to-transparent">
+                    <div class="flex items-center gap-5 mb-8">
+                        <span class="font-mono text-xs text-gold font-bold">03</span>
+                        <div class="h-[1px] w-12 bg-white/20"></div>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.4em] text-white/50">Garantia de
+                            Mesa</span>
+                    </div>
+
+                    <h2 class="font-serif text-5xl lg:text-6xl text-white leading-[1.05] tracking-tight mb-8">
+                        Garanta o seu <br><span class="italic font-light text-transparent-stroke">lugar</span> no <span
+                            class="text-gold">balcão.</span>
+                    </h2>
+
+                    <p class="font-sans text-lg text-white/50 font-light leading-relaxed mb-10 w-11/12">
+                        O artesanato leva tempo. Nossas noites de Omakase possuem lugares estritamente limitados para
+                        garantir a suprema dedicação do Mestre a cada hóspede.
+                    </p>
+
+                    <div
+                        class="mt-auto pt-10 border-t border-white/10 flex items-center justify-between opacity-60 hover:opacity-100 transition-opacity">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-gold mb-1">Contato
+                                Direto</span>
+                            <span class="font-sans text-white text-sm">+55 (86) 9999-0000</span>
+                        </div>
+                        <iconify-icon icon="solar:phone-calling-bold-duotone" width="28"
+                            class="text-white/50"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: O Formulário Minimalista -->
+                <div class="w-full lg:w-7/12 p-12 md:p-20 bg-black/40 xl:pl-32 flex flex-col justify-center relative">
+
+                    <form class="flex flex-col gap-12" onsubmit="event.preventDefault();">
+
+                        <div class="flex flex-col md:flex-row gap-8 md:gap-12">
+                            <!-- Input Nome -->
+                            <div class="relative w-full group">
+                                <input type="text" id="name" required
+                                    class="peer w-full bg-transparent border-b border-white/20 text-white font-sans text-lg py-3 focus:outline-none focus:border-gold transition-colors placeholder-transparent"
+                                    placeholder="Seu Nome">
+                                <label for="name"
+                                    class="absolute left-0 top-3 text-white/40 font-serif text-xl tracking-wide transition-all peer-focus:-top-6 peer-focus:text-gold peer-focus:text-sm peer-valid:-top-6 peer-valid:text-sm peer-valid:text-white/60 cursor-text pointer-events-none">Seu
+                                    Nome</label>
+                            </div>
+                            <!-- Input Telefone -->
+                            <div class="relative w-full group">
+                                <input type="tel" id="phone" required
+                                    class="peer w-full bg-transparent border-b border-white/20 text-white font-sans text-lg py-3 focus:outline-none focus:border-gold transition-colors placeholder-transparent"
+                                    placeholder="Telefone">
+                                <label for="phone"
+                                    class="absolute left-0 top-3 text-white/40 font-serif text-xl tracking-wide transition-all peer-focus:-top-6 peer-focus:text-gold peer-focus:text-sm peer-valid:-top-6 peer-valid:text-sm peer-valid:text-white/60 cursor-text pointer-events-none">Telefone</label>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-8 md:gap-12">
+                            <!-- Select Pessoas (Custom Style em CSS Tailwind) -->
+                            <div class="relative w-full group">
+                                <select required id="guests"
+                                    class="peer w-full bg-transparent border-b border-white/20 text-white/80 font-sans text-lg py-3 focus:outline-none focus:border-gold transition-colors appearance-none cursor-pointer">
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="1" class="bg-black text-white">1 Pessoa</option>
+                                    <option value="2" class="bg-black text-white">2 Pessoas (Casal)</option>
+                                    <option value="3" class="bg-black text-white">3 Pessoas</option>
+                                    <option value="4" class="bg-black text-white">4 Pessoas (Mesa)</option>
+                                    <option value="5+" class="bg-black text-white">Evento Fechado (5+)</option>
+                                </select>
+                                <label for="guests"
+                                    class="absolute left-0 top-3 text-white/40 font-serif text-xl tracking-wide transition-all peer-focus:-top-6 peer-focus:text-gold peer-focus:text-sm peer-valid:-top-6 peer-valid:text-sm peer-valid:text-white/60 pointer-events-none">Assentos</label>
+                                <div class="absolute right-0 top-4 pointer-events-none text-gold"><iconify-icon
+                                        icon="solar:alt-arrow-down-linear"></iconify-icon></div>
+                            </div>
+
+                            <!-- Input Data -->
+                            <div class="relative w-full group">
+                                <input type="date" id="date" required
+                                    class="peer w-full bg-transparent border-b border-white/20 text-white font-sans text-lg py-3 focus:outline-none focus:border-gold transition-colors cursor-pointer"
+                                    style="color-scheme: dark;">
+                                <label for="date"
+                                    class="absolute left-0 -top-6 text-white/60 font-serif text-sm tracking-wide transition-all peer-focus:text-gold pointer-events-none">Data
+                                    Desejada</label>
+                            </div>
+                        </div>
+
+                        <!-- Botão Enviar Luxury -->
+                        <div class="mt-8 flex justify-end">
+                            <button
+                                class="bg-[#c9a962] text-black font-bold font-sans text-[13px] uppercase tracking-[0.2em] px-12 py-5 rounded-full hover:bg-white hover:text-black transition-all duration-500 ease-out flex items-center gap-4 group/btn shadow-[0_0_40px_rgba(201,169,98,0.2)] hover:shadow-[0_0_60px_rgba(255,255,255,0.4)] hover:-translate-y-1">
+                                Solicitar Reserva
+                                <iconify-icon icon="solar:arrow-right-linear" width="20"
+                                    class="group-hover/btn:translate-x-1 transition-transform duration-300"></iconify-icon>
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+            <div class="text-center mt-12 opacity-40 font-mono text-[10px] uppercase tracking-[0.3em]">O formulário não
+                garante lugares imediatos. Aguarde a confirmação de nossa equipe.</div>
+        </div>
+    </section>
+
+    <!-- Footer Elegante -->
+    <footer class="relative z-30 bg-[#030303] border-t border-white/5 pt-24 pb-10 px-6 lg:px-20 overflow-hidden">
+        <!-- Decoration Line Top -->
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-[1px] bg-gradient-to-r from-transparent via-gold/50 to-transparent">
+        </div>
+
+        <div class="max-w-[1400px] w-full mx-auto flex flex-col items-center">
+
+            <!-- Logo Grande Footer -->
+            <div class="text-center mb-16">
+                <!-- Ícone Abstrato / Tsuru -->
+                <div
+                    class="w-16 h-16 mx-auto border border-white/10 flex items-center justify-center transform rotate-45 mb-10 group hover:border-gold/40 transition-colors duration-500 cursor-pointer">
+                    <span
+                        class="font-jp text-gold text-2xl -rotate-45 block group-hover:scale-110 transition-transform duration-500">鶴</span>
+                </div>
+                <h2 class="font-serif text-3xl md:text-4xl text-white tracking-widest uppercase font-light">
+                    Tokai <span class="text-transparent-stroke font-bold">Sushi Bar</span>
+                </h2>
+                <span class="font-mono text-xs text-white/40 tracking-[0.4em] uppercase mt-4 block">Alta Gastronomia
+                    Japonesa</span>
+            </div>
+
+            <!-- Links & Contatos (Grid Minimalista) -->
+            <div
+                class="w-full flex flex-col md:flex-row justify-between items-center gap-10 md:gap-0 border-y border-white/5 py-10 mb-10">
+                <!-- Social -->
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-white/40 hover:text-gold transition-colors duration-300">
+                        <iconify-icon icon="mdi:instagram" width="24"></iconify-icon>
+                    </a>
+                    <a href="#" class="text-white/40 hover:text-gold transition-colors duration-300">
+                        <iconify-icon icon="mdi:facebook" width="24"></iconify-icon>
+                    </a>
+                    <a href="#" class="text-white/40 hover:text-gold transition-colors duration-300">
+                        <iconify-icon icon="ic:baseline-tiktok" width="24"></iconify-icon>
+                    </a>
+                </div>
+
+                <!-- Endereço Fisíco -->
+                <div class="text-center md:text-right flex flex-col">
+                    <span class="font-sans text-white/60 text-sm font-light">Rua das Flores, 123 - Jardins</span>
+                    <span class="font-sans text-white/40 text-xs mt-1">Parnaíba, PI - CEP 64200-000</span>
+                </div>
+            </div>
+
+            <!-- Copyright e Assinatura do Criador -->
+            <div
+                class="w-full flex flex-col md:flex-row justify-between items-center gap-6 md:gap-0 text-center md:text-left">
+                <span class="font-sans text-[11px] text-white/30 uppercase tracking-widest">
+                    &copy; 2026 Tokai Sushi Bar. Todos os direitos reservados.
+                </span>
+
+                <!-- Assinatura Elegante Alan Oliveira -->
+                <div
+                    class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-500 cursor-default">
+                    <div class="w-8 h-[1px] bg-white/20"></div>
+                    <span class="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">Designed & Developed
+                        by</span>
+                    <span class="font-serif text-[15px] italic text-gold tracking-wider">Alan Oliveira</span>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Bibliotecas Externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // 1. Setup Smooth Scroll (Lenis)
+            const lenis = new Lenis({
+                duration: 1.5,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+            });
+
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => lenis.raf(time * 1000));
+            gsap.ticker.lagSmoothing(0);
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 2. Animação de Entrada Estilo "Awwwards"
+            const animateIn = () => {
+                // Remove inicial states
+                gsap.to('.reveal-up', { y: 0, opacity: 1, duration: 1.2, ease: 'power4.out', stagger: 0.1 });
+                gsap.to('.reveal-left', { x: 0, opacity: 1, duration: 1.2, ease: 'power4.out' });
+                gsap.to('.reveal-right', { x: 0, opacity: 1, duration: 1.5, ease: 'power4.out' });
+                gsap.to('.reveal-fade', { opacity: 1, filter: 'blur(0px)', duration: 1.5, ease: 'power2.out' });
+            };
+
+            // Inicia animação após leve delay
+            setTimeout(animateIn, 100);
+
+            // 3. Efeitos Parallax Parciais
+
+            // Fundo de brilho (move ligeiramente inverso ao scroll)
+            gsap.to('#glow-bg', {
+                yPercent: 30,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: 'body',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+
+            // Kanji principal desce bastante (Criando muita profundidade)
+            gsap.to('#bg-kanji', {
+                yPercent: -50,
+                opacity: 0,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: 'body',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+
+            // Card da Imagem sobe de forma assíncrona com em relação ao texto
+            gsap.to('#hero-card', {
+                yPercent: -15,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: 'main',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+
+            // Imagem dentro do card tem parallax interno (Efeito Parallax Máscara)
+            gsap.to('#card-img', {
+                yPercent: 15,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: 'main',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+
+            // Esconder NavBar ao scrollar muito pra baixo
+            let lastScroll = 0;
+            const nav = document.getElementById('main-nav');
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.scrollY;
+                if (currentScroll > 150) {
+                    nav.style.background = 'rgba(5, 5, 5, 0.85)';
+                    nav.style.borderColor = 'rgba(255,255,255,0.1)';
+                } else {
+                    nav.style.background = 'rgba(10, 10, 10, 0.5)';
+                    nav.style.borderColor = 'rgba(255,255,255,0.06)';
+                }
+                lastScroll = currentScroll;
+            });
+
+            // 4. Seção de efeitos magnéticos removida para um visual mais limpo e estável.
+
+            // 5. Animações da "Dobra de Tradição" (Sushiman)
+
+            // Máscara da imagem descendo para revelar o Mestre
+            gsap.to(".mask-overlay", {
+                scrollTrigger: {
+                    trigger: ".img-mask-reveal",
+                    start: "top 75%",
+                },
+                height: 0,
+                duration: 1.5,
+                ease: "power4.inOut"
+            });
+
+            // Efeito Parallax suave de dentro pra fora na imagem
+            gsap.to(".img-parallax", {
+                scrollTrigger: {
+                    trigger: ".img-mask-reveal",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                },
+                yPercent: 15,
+                ease: "none"
+            });
+
+            // Card fluando para cima (Quote do Mestre)
+            gsap.fromTo(".reveal-tradition-up",
+                { y: 80, opacity: 0 },
+                {
+                    scrollTrigger: {
+                        trigger: ".reveal-tradition-up",
+                        start: "top 90%",
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.2,
+                    ease: "power3.out",
+                    delay: 0.6
+                }
+            );
+
+            // Stagger nos textos (deslizamento suave)
+            gsap.fromTo(".stagger-tradition",
+                { y: 40, opacity: 0 },
+                {
+                    scrollTrigger: {
+                        trigger: ".stagger-tradition",
+                        start: "top 85%",
+                    },
+                    y: 0,
+                    opacity: 1,
+                    stagger: 0.15,
+                    duration: 1.2,
+                    ease: "power3.out"
+                }
+            );
+
+            // Kanji decorativo do background: Rotação leve e subida pesada (Awwwards Style)
+            gsap.to(".parallax-kanji-2", {
+                scrollTrigger: {
+                    trigger: "#experiencia",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                },
+                yPercent: -40,
+                ease: "none"
+            });
+
+            // 6. Animação da Seção Menu de Rolagem Horizontal (Pratos Especiais)
+            const horizontalContainer = document.querySelector("#horizontal-container");
+            const panels = gsap.utils.toArray(".horizontal-panel");
+
+            if (horizontalContainer && panels.length > 0) {
+                // Pin container and scroll horizontally
+                gsap.to(panels, {
+                    xPercent: -100 * (panels.length - 1),
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: "#horizontal-sec",
+                        pin: true,
+                        scrub: 1, // Smoothness in scrub
+                        snap: {
+                            snapTo: 1 / (panels.length - 1),
+                            duration: 0.5,
+                            delay: 0.1,
+                            ease: "power1.inOut"
+                        },
+                        end: () => "+=" + horizontalContainer.offsetWidth
+                    }
+                });
+            }
+
+            // 7. Lista A La Carte Stagger Effect
+            gsap.fromTo(".menu-item",
+                { y: 40, opacity: 0 },
+                {
+                    scrollTrigger: {
+                        trigger: ".menu-grid",
+                        start: "top 85%",
+                    },
+                    y: 0,
+                    opacity: 1,
+                    stagger: 0.1,
+                    duration: 1,
+                    ease: "power3.out"
+                }
+            );
+
+            // 8. Efeitos da Seção 4 (O Ambiente) - Refinamentos Premium
+
+            // Máscaras revelando as imagens do ambiente
+            const ambContainers = gsap.utils.toArray('.amb-img-container');
+            ambContainers.forEach(container => {
+                const mask = container.querySelector('.amb-mask-overlay');
+                gsap.to(mask, {
+                    scrollTrigger: {
+                        trigger: container,
+                        start: "top 75%", // Inicia quando a imagem atinge 75% da altura da tela
+                    },
+                    height: 0,
+                    duration: 1.6,
+                    ease: "power4.inOut"
+                });
+            });
+
+            // Parallax leve nas imagens (Mover dentro do container)
+            const galleryImages = gsap.utils.toArray('.parallax-img');
+            galleryImages.forEach(img => {
+                gsap.to(img, {
+                    scrollTrigger: {
+                        trigger: img.parentElement,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    },
+                    yPercent: -15,
+                    ease: "none" // Scrub já é suave nativo
+                });
+            });
+
+            // Parallax dos Orbs de luz (Movimento suave inversamente proporcional)
+            gsap.to('.float-orb-1', {
+                y: -100,
+                scrollTrigger: {
+                    trigger: '#ambiente',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 2
+                }
+            });
+            gsap.to('.float-orb-2', {
+                y: -150,
+                scrollTrigger: {
+                    trigger: '#ambiente',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1.5
+                }
+            });
+
+            // 9. Animação da Dobra de Reservas
+            gsap.fromTo('.booking-card',
+                { y: 80, opacity: 0, scale: 0.95 },
+                {
+                    scrollTrigger: {
+                        trigger: '#reservas',
+                        start: 'top 80%'
+                    },
+                    y: 0,
+                    opacity: 1,
+                    scale: 1,
+                    duration: 1.5,
+                    ease: 'power3.out'
+                }
+            );
+
+        });
+    </script>
+</body>
+
+</html>
